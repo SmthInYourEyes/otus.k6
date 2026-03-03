@@ -113,7 +113,7 @@ export function getPages() {
     'status code resMessage is 200': (resMessage) => resMessage.status === 200,
   });
 
-  const randomUUID = uuidv4();
+  const randomUUID = uuid4();
   console.warn(randomUUID);
 }
 
