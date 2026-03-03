@@ -8,11 +8,11 @@ export default function() {
 
   // 1. getMainPage
   let res1 = http.get(BASE_URL + '/webtours/');
-  check(res1, { 'getMainPage status 200': (r) => r.status === 200 });
+  check(res1, { 'getMainPage status 200': (res) => res.status === 200 });
 
   // 2. getUserSession
   let res2 = http.get(BASE_URL + '/cgi-bin/nav.pl?in=home');
-  check(res2, { 'getUserSession status 200': (r) => r.status === 200 });
+  check(res2, { 'getUserSession status 200': (res) => res.status === 200 });
 
   //Извлекаем userSession
   let userSession = res2.body.match(/name="userSession"\s+value="([^"]+)"/);
