@@ -16,35 +16,33 @@ export function wwwruScenario() {
 // Профиль нагрузки
 export const options = {
   scenarios: {
-    // ya.ru - 60 req/min
     yaru_scenario: {
       executor: 'ramping-arrival-rate',
       exec: 'yaruScenario',
       startRate: 0,
-      timeUnit: '1m',  // За минуту
+      timeUnit: '1m',
       preAllocatedVUs: 10,
       maxVUs: 100,
       stages: [
-        { duration: '5m', target: 60 },   // Разгон до 100% (60 req/min)
-        { duration: '10m', target: 60 },  // 100% нагрузка
-        { duration: '5m', target: 72 },   // Разгон до 120% (72 req/min)
-        { duration: '10m', target: 72 },  // 120% нагрузка
+        { duration: '5m', target: 60 },
+        { duration: '10m', target: 60 },
+        { duration: '5m', target: 72 },
+        { duration: '10m', target: 72 },
       ],
     },
 
-    // www.ru - 120 req/min
     wwwru_scenario: {
       executor: 'ramping-arrival-rate',
       exec: 'wwwruScenario',
       startRate: 0,
-      timeUnit: '1m',  // За минуту
+      timeUnit: '1m',
       preAllocatedVUs: 20,
       maxVUs: 200,
       stages: [
-        { duration: '5m', target: 120 },  // Разгон до 100% (120 req/min)
-        { duration: '10m', target: 120 }, // 100% нагрузка
-        { duration: '5m', target: 144 },  // Разгон до 120% (144 req/min)
-        { duration: '10m', target: 144 }, // 120% нагрузка
+        { duration: '5m', target: 120 },
+        { duration: '10m', target: 120 },
+        { duration: '5m', target: 144 },
+        { duration: '10m', target: 144 },
       ],
     },
   },
